@@ -209,6 +209,13 @@ importers:
         version: 8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.16)
 
   apps/scryfall-importer:
+    dependencies:
+      dotenv:
+        specifier: ^17.2.4
+        version: 17.4.2
+      hono:
+        specifier: ^5.0.0
+        version: 5.0.5
     devDependencies:
       '@cloudflare/vite-plugin':
         specifier: ^2.0.0-rc.10
@@ -216,6 +223,9 @@ importers:
       cf:
         specifier: ^1.0.0-rc.9
         version: 1.4.0(@types/node@26.6.12)
+      tsx:
+        specifier: ^4.21.0
+        version: 4.23.16
       typescript:
         specifier: ^7.0.2
         version: 7.1.2
@@ -1211,6 +1221,10 @@ packages:
     resolution: {integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==}
     engines: {node: '>=8'}
 
+  dotenv@17.4.2:
+    resolution: {integrity: sha512-nI4U3TottKAcAD9LLud4Cb7b2QztQMUEfHbvhTH09bqXTxnSie8WnjPALV/WMCrJZ6UV/qHJ6L03OqO3LcdYZw==}
+    engines: {node: '>=12'}
+
   drizzle-kit@0.31.11:
     resolution: {integrity: sha512-YCYqxTLIB2OCqf6w9/Vef13baBVbwQIPcbT4Y56AfO6B9ajZhDhD8Jkveg/hJvT/iuMloKD/IYYkyMMNhr7Kqg==}
     hasBin: true
@@ -2174,6 +2188,8 @@ snapshots:
   cookie@1.1.1: {}
 
   detect-libc@2.1.2: {}
+
+  dotenv@17.4.2: {}
 
   drizzle-kit@0.31.11:
     dependencies:

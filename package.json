@@ -8,6 +8,7 @@
     "typecheck": "pnpm --filter @yuriko/db typecheck && pnpm --filter @yuriko/scryfall typecheck && pnpm --filter @yuriko/api typecheck && pnpm --filter @yuriko/scryfall-importer typecheck",
     "dev:api": "pnpm --filter @yuriko/api dev",
     "dev:importer": "pnpm --filter @yuriko/scryfall-importer dev",
+    "import:scryfall": "pnpm --filter @yuriko/scryfall-importer trigger",
     "deploy": "pnpm --filter @yuriko/api deploy && pnpm --filter @yuriko/scryfall-importer deploy",
     "db:generate": "pnpm --filter @yuriko/db generate",
     "db:migrate": "pnpm --filter @yuriko/db migrate"

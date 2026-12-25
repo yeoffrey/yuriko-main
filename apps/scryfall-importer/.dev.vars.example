@@ -1,0 +1,3 @@
+# Copy this file to .dev.vars. Never commit the real file.
+IMPORTER_URL=https://yuriko-scryfall-importer.geoffreybelcher2014.workers.dev
+IMPORT_TRIGGER_SECRET=replace-with-the-production-trigger-secret

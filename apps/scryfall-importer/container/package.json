@@ -1,0 +1,15 @@
+{
+  "name": "yuriko-scryfall-importer-container",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "hono": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.5.0",
+    "typescript": "^7.0.2"
+  }
+}
