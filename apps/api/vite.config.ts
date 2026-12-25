@@ -3,7 +3,5 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
   plugins: [cloudflare()],
-  build: {
-    minify: true
-  }
+  build: { minify: true },
 })

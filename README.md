@@ -1,21 +1,44 @@
-```txt
-npm install
-npm run dev
+# Yuriko
+
+A pnpm workspace containing two Cloudflare applications and shared packages.
+
+| Workspace | Purpose |
+| --- | --- |
+| `apps/api` | Hono API Worker. Better Auth and database access will be added later. |
+| `apps/scryfall-importer` | Scheduled importer Worker. It is currently a deployed no-op; a Container-backed import job comes next. |
+| `packages/db` | Shared PostgreSQL schema and Drizzle migration tooling. |
+| `packages/scryfall` | Runtime-neutral Scryfall API client, intended for eventual open-source publication. |
+
+## Local development
+
+```sh
+pnpm install
+pnpm dev:api
+pnpm dev:importer
 ```
 
-```txt
-npm run deploy
+## Validation
+
+```sh
+pnpm typecheck
+pnpm build
 ```
 
-Bindings are declared in `cloudflare.config.ts`. To generate the `Env` type from it, run:
+## Database migrations
 
-```txt
-npm run typecheck
+`packages/db` owns the one shared PostgreSQL migration history. Set `DATABASE_URL` only when you are ready to connect a development or production database:
+
+```sh
+pnpm db:generate
+DATABASE_URL='postgresql://…' pnpm db:migrate
 ```
 
-Then pass `Env` as the generic when instantiating `Hono`:
+## Deploy
 
-```ts
-// src/index.ts
-const app = new Hono<{ Bindings: Env }>()
+Deploy both Workers after authenticating the Cloudflare CLI:
+
+```sh
+pnpm deploy
 ```
+
+The root deploy command deliberately does not run migrations. During this initial phase, apply reviewed migrations manually before deployment. CI can later run the same ordered steps with protected credentials.
