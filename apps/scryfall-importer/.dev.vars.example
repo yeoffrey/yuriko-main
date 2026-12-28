@@ -1,3 +1,4 @@
 # Copy this file to .dev.vars. Never commit the real file.
+DATABASE_URL=postgres://postgres:postgres@localhost:5432/yuriko
 IMPORTER_URL=https://yuriko-scryfall-importer.geoffreybelcher2014.workers.dev
 IMPORT_TRIGGER_SECRET=replace-with-the-production-trigger-secret

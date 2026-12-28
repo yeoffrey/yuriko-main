@@ -4,6 +4,7 @@ import { Hono } from 'hono'
 const CONTAINER_PORT = 8080
 const INACTIVITY_TIMEOUT_MS = 5 * 60 * 1000
 const COORDINATOR_NAME = 'scryfall-importer'
+const SCHEDULED_AT_HEADER = 'x-yuriko-import-scheduled-at'
 
 export class ScryfallImportCoordinator extends DurableObject<Env> {
   private starting: Promise<void> | undefined
@@ -41,7 +42,10 @@ export class ScryfallImportCoordinator extends DurableObject<Env> {
       container.start({
         image: container.images.base,
         instance: 'lite',
-        enableInternet: false,
+        enableInternet: true,
+        env: {
+          DATABASE_URL: this.env.DATABASE_URL,
+        },
       })
     }
 
@@ -93,7 +97,7 @@ app.post('/imports', async (c) => {
 
   return c.env.IMPORT_COORDINATOR.getByName(COORDINATOR_NAME).fetch(
     new Request(c.req.raw, {
-      headers: withTriggerSource(c.req.raw.headers, 'manual'),
+      headers: withImportMetadata(c.req.raw.headers, 'manual', new Date()),
     }),
   )
 })
@@ -101,10 +105,10 @@ app.post('/imports', async (c) => {
 export default {
   fetch: app.fetch,
 
-  async scheduled(_controller, env, ctx): Promise<void> {
+  async scheduled(controller, env, ctx): Promise<void> {
     const request = new Request('https://importer.internal/imports', {
       method: 'POST',
-      headers: withTriggerSource(undefined, 'cron'),
+      headers: withImportMetadata(undefined, 'cron', new Date(controller.scheduledTime)),
     })
 
     ctx.waitUntil(
@@ -115,8 +119,13 @@ export default {
   },
 } satisfies ExportedHandler<Env>
 
-function withTriggerSource(headers: HeadersInit | undefined, source: 'cron' | 'manual'): Headers {
+function withImportMetadata(
+  headers: HeadersInit | undefined,
+  source: 'cron' | 'manual',
+  scheduledAt: Date,
+): Headers {
   const nextHeaders = new Headers(headers)
   nextHeaders.set('x-yuriko-import-trigger', source)
+  nextHeaders.set(SCHEDULED_AT_HEADER, scheduledAt.toISOString())
   return nextHeaders
 }

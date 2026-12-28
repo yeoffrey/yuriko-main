@@ -26,11 +26,17 @@ pnpm build
 
 ## Database migrations
 
-`packages/db` owns the one shared PostgreSQL migration history. Set `DATABASE_URL` only when you are ready to connect a development or production database:
+`packages/db` owns the one shared PostgreSQL migration history. For local development and manual production migrations, store the Neon connection string in the ignored root `.dev.vars` file:
+
+```dotenv
+DATABASE_URL='postgresql://…'
+```
+
+`DATABASE_URL` supplied by the shell or CI takes precedence over `.dev.vars`. Review generated SQL before applying it to production:
 
 ```sh
 pnpm db:generate
-DATABASE_URL='postgresql://…' pnpm db:migrate
+pnpm db:migrate
 ```
 
 ## Deploy

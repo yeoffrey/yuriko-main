@@ -7,6 +7,7 @@ const importerContainer = defineContainer({
   images: {
     base: {
       dockerfile: './container/Dockerfile',
+      buildContext: '../..',
     },
   },
 })
@@ -18,6 +19,7 @@ export default defineConfig({
     entrypoint,
     observability: { enabled: true },
     env: {
+      DATABASE_URL: bindings.secret(),
       IMPORT_TRIGGER_SECRET: bindings.secret(),
       IMPORT_COORDINATOR: bindings.durableObject({
         worker: 'yuriko-scryfall-importer',

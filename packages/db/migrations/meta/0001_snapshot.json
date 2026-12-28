@@ -1,0 +1,80 @@
+{
+  "id": "c6209c60-a47d-44ad-8e70-af6d3ec4574c",
+  "prevId": "4e2864e1-094f-4029-96e2-37565c546d93",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.scryfall_import_runs": {
+      "name": "scryfall_import_runs",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "status": {
+          "name": "status",
+          "type": "scryfall_import_run_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "scheduled_at": {
+          "name": "scheduled_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "started_at": {
+          "name": "started_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ended_at": {
+          "name": "ended_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "scryfall_import_runs_lifecycle_check": {
+          "name": "scryfall_import_runs_lifecycle_check",
+          "value": "(\n      (\"scryfall_import_runs\".\"status\" = 'QUEUED' AND \"scryfall_import_runs\".\"started_at\" IS NULL AND \"scryfall_import_runs\".\"ended_at\" IS NULL)\n      OR (\"scryfall_import_runs\".\"status\" = 'RUNNING' AND \"scryfall_import_runs\".\"started_at\" IS NOT NULL AND \"scryfall_import_runs\".\"ended_at\" IS NULL)\n      OR (\"scryfall_import_runs\".\"status\" IN ('FINISHED', 'FAILED') AND \"scryfall_import_runs\".\"ended_at\" IS NOT NULL)\n    )"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {
+    "public.scryfall_import_run_status": {
+      "name": "scryfall_import_run_status",
+      "schema": "public",
+      "values": [
+        "QUEUED",
+        "RUNNING",
+        "FINISHED",
+        "FAILED"
+      ]
+    }
+  },
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

@@ -1,4 +1,10 @@
+import { config } from 'dotenv'
 import { defineConfig } from 'drizzle-kit'
+import { fileURLToPath } from 'node:url'
+
+// Local development and one-off migration credentials live at the workspace root.
+// Environment-provided values take precedence, so CI can supply DATABASE_URL directly.
+config({ path: fileURLToPath(new URL('../../.dev.vars', import.meta.url)) })
 
 const databaseUrl = process.env.DATABASE_URL
 

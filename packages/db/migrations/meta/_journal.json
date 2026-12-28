@@ -8,6 +8,13 @@
       "when": 1798229752170,
       "tag": "0000_equal_baron_zemo",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798424844906,
+      "tag": "0001_majestic_sumo",
+      "breakpoints": true
     }
   ]
 }
