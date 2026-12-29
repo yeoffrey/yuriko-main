@@ -2,12 +2,12 @@
 
 A pnpm workspace containing two Cloudflare applications and shared packages.
 
-| Workspace | Purpose |
-| --- | --- |
-| `apps/api` | Hono API Worker. Better Auth and database access will be added later. |
+| Workspace                | Purpose                                                                                                                        |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `apps/api`               | Hono API Worker. Better Auth and database access will be added later.                                                          |
 | `apps/scryfall-importer` | Scheduled Container-backed importer. Its protected trigger endpoint is ready; Scryfall download and database writes come next. |
-| `packages/db` | Shared PostgreSQL schema and Drizzle migration tooling. |
-| `packages/scryfall` | Runtime-neutral Scryfall API client, intended for eventual open-source publication. |
+| `packages/db`            | Shared PostgreSQL schema and Drizzle migration tooling.                                                                        |
+| `packages/scryfall`      | Runtime-neutral Scryfall API client, intended for eventual open-source publication.                                            |
 
 ## Local development
 

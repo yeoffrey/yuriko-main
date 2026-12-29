@@ -2,7 +2,6 @@
   "name": "yuriko",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.23.0",
   "scripts": {
     "build": "pnpm --filter @yuriko/api build && pnpm --filter @yuriko/scryfall-importer build",
     "typecheck": "pnpm --filter @yuriko/db typecheck && pnpm --filter @yuriko/scryfall typecheck && pnpm --filter @yuriko/api typecheck && pnpm --filter @yuriko/scryfall-importer typecheck",
@@ -11,9 +10,14 @@
     "import:scryfall": "pnpm --filter @yuriko/scryfall-importer trigger",
     "deploy": "pnpm --filter @yuriko/api deploy && pnpm --filter @yuriko/scryfall-importer deploy",
     "db:generate": "pnpm --filter @yuriko/db generate",
-    "db:migrate": "pnpm --filter @yuriko/db migrate"
+    "db:migrate": "pnpm --filter @yuriko/db migrate",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "fix": "pnpm format"
   },
   "devDependencies": {
+    "oxfmt": "^0.85.0",
     "typescript": "^7.0.2"
-  }
+  },
+  "packageManager": "pnpm@12.23.0"
 }

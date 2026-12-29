@@ -1,5 +1,5 @@
-import type { Context } from 'hono'
+import type { Context } from 'hono';
 
 export function getHealth(c: Context) {
-  return c.json({ status: 'ok' })
+  return c.json({ status: 'ok' });
 }

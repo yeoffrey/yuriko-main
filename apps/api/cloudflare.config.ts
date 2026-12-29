@@ -1,11 +1,11 @@
-import { defineConfig } from 'cf/config'
-import * as entrypoint from './src/index.ts' with { type: 'cf-worker' }
+import { defineConfig } from 'cf/config';
+import * as entrypoint from './src/index.ts' with { type: 'cf-worker' };
 
 export default defineConfig({
   worker: {
     name: 'yuriko-api',
     compatibilityDate: '2026-12-25',
     entrypoint,
-    observability: { enabled: true },
-  },
-})
+    observability: { enabled: true }
+  }
+});

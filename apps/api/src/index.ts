@@ -1,14 +1,14 @@
-import { Hono } from "hono";
+import { Hono } from 'hono';
 
 const app = new Hono();
 
-app.get("/", (c) =>
+app.get('/', (c) =>
   c.json({
-    service: "yuriko-api",
-    status: "ok",
-  }),
+    service: 'yuriko-api',
+    status: 'ok'
+  })
 );
 
-app.get("/health", (c) => c.json({ status: "ok" }));
+app.get('/health', (c) => c.json({ status: 'ok' }));
 
 export default app;

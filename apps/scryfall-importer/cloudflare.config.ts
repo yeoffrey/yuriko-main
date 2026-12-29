@@ -1,5 +1,11 @@
-import { bindings, defineConfig, defineContainer, exports, triggers } from 'cf/config'
-import * as entrypoint from './src/index.ts' with { type: 'cf-worker' }
+import {
+  bindings,
+  defineConfig,
+  defineContainer,
+  exports,
+  triggers
+} from 'cf/config';
+import * as entrypoint from './src/index.ts' with { type: 'cf-worker' };
 
 const importerContainer = defineContainer({
   name: 'yuriko-scryfall-importer-container',
@@ -7,10 +13,10 @@ const importerContainer = defineContainer({
   images: {
     base: {
       dockerfile: './container/Dockerfile',
-      buildContext: '../..',
-    },
-  },
-})
+      buildContext: '../..'
+    }
+  }
+});
 
 export default defineConfig({
   worker: {
@@ -23,16 +29,16 @@ export default defineConfig({
       IMPORT_TRIGGER_SECRET: bindings.secret(),
       IMPORT_COORDINATOR: bindings.durableObject({
         worker: 'yuriko-scryfall-importer',
-        exportName: 'ScryfallImportCoordinator',
-      }),
+        exportName: 'ScryfallImportCoordinator'
+      })
     },
     exports: {
       ScryfallImportCoordinator: exports.durableObject({
         storage: 'sqlite',
-        container: importerContainer,
-      }),
+        container: importerContainer
+      })
     },
-    triggers: [triggers.scheduled({ schedule: '0 12 * * *' })],
+    triggers: [triggers.scheduled({ schedule: '0 12 * * *' })]
   },
-  containers: [importerContainer],
-})
+  containers: [importerContainer]
+});
