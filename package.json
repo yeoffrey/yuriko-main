@@ -11,12 +11,15 @@
     "deploy": "pnpm --filter @yuriko/api deploy && pnpm --filter @yuriko/scryfall-importer deploy",
     "db:generate": "pnpm --filter @yuriko/db generate",
     "db:migrate": "pnpm --filter @yuriko/db migrate",
-    "format": "oxfmt",
-    "format:check": "oxfmt --check",
-    "fix": "pnpm format"
+    "check": "oxlint && oxfmt --check",
+    "fix": "oxlint --fix-dangerously && oxfmt"
+  },
+  "dependencies": {
+    "oxlint": "^1.100.0"
   },
   "devDependencies": {
     "oxfmt": "^0.85.0",
+    "tsrs": "^7.1.0",
     "typescript": "^7.0.2"
   },
   "packageManager": "pnpm@12.23.0"

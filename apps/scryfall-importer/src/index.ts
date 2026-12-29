@@ -55,7 +55,7 @@ export class ScryfallImportCoordinator extends DurableObject<Env> {
     for (let attempt = 0; attempt < 100; attempt += 1) {
       try {
         const response = await port.fetch('http://container/health', {
-          signal: AbortSignal.timeout(1_000)
+          signal: AbortSignal.timeout(1000)
         });
         await response.body?.cancel();
 
